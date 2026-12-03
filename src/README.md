@@ -5,6 +5,7 @@ A super simple website application that allows students to view and sign up for 
 ## Features
 
 - View all available extracurricular activities
+- Filter activities by difficulty track (Beginner, Intermediate, Advanced, or All Levels)
 - Sign up for activities
 
 ## Development Guide
