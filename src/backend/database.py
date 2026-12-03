@@ -11,6 +11,15 @@ db = client['mergington_high']
 activities_collection = db['activities']
 teachers_collection = db['teachers']
 
+difficulty_tracks_by_activity = {
+    "Chess Club": "beginner",
+    "Programming Class": "intermediate",
+    "Morning Fitness": "beginner",
+    "Math Club": "intermediate",
+    "Weekend Robotics Workshop": "advanced",
+    "Science Olympiad": "advanced"
+}
+
 # Methods
 def hash_password(password):
     """Hash password using Argon2"""
@@ -24,6 +33,13 @@ def init_database():
     if activities_collection.count_documents({}) == 0:
         for name, details in initial_activities.items():
             activities_collection.insert_one({"_id": name, **details})
+
+    # Apply default difficulty tracks to selected activities that don't have one yet
+    for activity_name, difficulty in difficulty_tracks_by_activity.items():
+        activities_collection.update_one(
+            {"_id": activity_name, "difficulty": {"$exists": False}},
+            {"$set": {"difficulty": difficulty}}
+        )
             
     # Initialize teacher accounts if empty
     if teachers_collection.count_documents({}) == 0:
